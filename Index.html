@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation</title>
+</head>
+
+<body>
+    <pre id="code-animation"></pre>
+    <script>
+    const text = `console.log("Hello, World!");`;
+    const pre = document.getElementById('code-animation');
+    let i = 0;
+
+    function typeCode() {
+        if (i <= text.length) {
+            pre.textContent = text.slice(0, i);
+            i++;
+            setTimeout(typeCode, 80);
+        }
+    }
+    typeCode();
+    </script>
+    <style>
+        body {
+            font-family: monospace;
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 20px;
+        }
+        pre {
+            background-color: #282c34;
+            color: #61dafb;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+    </style>
+    <script>
+        // Additional JavaScript can be added here if needed
+        document.body.style.margin = "0";
+        document.body.style.height = "100vh";
+        document.body.style.display = "flex";
+        document.body.style.justifyContent = "center";
+        document.body.style.alignItems = "center";
+        document.body.style.background = "linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)";
+
+        const hello = document.createElement("h1");
+        hello.textContent = "Hello world";
+        hello.style.fontSize = "4rem";
+        hello.style.fontFamily = "Arial, sans-serif";
+        hello.style.color = "#fff";
+        hello.style.opacity = "0";
+        hello.style.transition = "opacity 2s, transform 2s";
+        hello.style.transform = "scale(0.8)";
+
+        document.body.appendChild(hello);
+
+        setTimeout(() => {
+            hello.style.opacity = "1";
+            hello.style.transform = "scale(1)";
+        }, 500);
+        setTimeout(() => {
+            hello.style.opacity = "0";
+            hello.style.transform = "scale(0.8)";
+        }, 2000);
+    </script>
+    <script>
+    const columns = Math.floor(window.innerWidth / 20);
+    const drops = Array(columns).fill(1);
+
+    function matrixRain() {
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        ctx.fillStyle = "rgba(40,44,52,0.15)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = "16px monospace";
+        ctx.fillStyle = "#00ff99";
+        for (let i = 0; i < drops.length; i++) {
+            const text = Math.random() > 0.5 ? "1" : "0";
+            ctx.fillText(text, i * 20, drops[i] * 20);
+
+            if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+
+    const matrixCanvas = document.createElement('canvas');
+    matrixCanvas.id = 'matrix-canvas';
+    matrixCanvas.style.position = 'fixed';
+    matrixCanvas.style.top = '0';
+    matrixCanvas.style.left = '0';
+    matrixCanvas.style.width = '100vw';
+    matrixCanvas.style.height = '100vh';
+    matrixCanvas.style.zIndex = '-1';
+    document.body.appendChild(matrixCanvas);
+
+    setInterval(matrixRain, 50);
+
+    window.addEventListener('resize', () => {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+    });
+    window.addEventListener('load', () => {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+    });
+    hello.style.color = "#000";
+    document.body.style.background = "#000";
+    matrixCanvas.style.background = "#000";
+    document.body.style.color = "#00ff99";
+    ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
+    ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+    ctx.font = "16px monospace";
+    ctx.fillStyle = "#00ff99";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Loading...", matrixCanvas.width / 2, matrixCanvas.height / 2);
+    setTimeout(() => {
+        ctx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+        ctx.fillText("Welcome to the Matrix", matrixCanvas.width / 2, matrixCanvas.height / 2);
+    }, 2000);
+    for (let i = 0; i < drops.length; i++) {
+        // Alineación: todos los dígitos en la misma columna (x) y fila (y)
+        const x = i * 20 + 10; // centrado en la columna
+        const y = drops[i] * 20;
+        const text = Math.random() > 0.5 ? "1" : "0";
+        ctx.fillText(text, x, y);
+
+        if (y > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+        drops[i]++;
+    }
+    const archLogo = [
+        "         1         ",
+        "        101        ",
+        "       10001       ",
+        "      1000001      ",
+        "     100000001     ",
+        "    10000000001    ",
+        "   1000000000001   ",
+        "  100000000000001  ",
+        " 10000000000000001 ",
+        "1000000000000000001",
+        "        101        ",
+        "        101        ",
+        "        101        "
+    ];
+
+    function drawArchLogo() {
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        const logoWidth = archLogo[0].length * 20;
+        const logoHeight = archLogo.length * 20;
+        const startX = (canvas.width - logoWidth) / 2;
+        const startY = (canvas.height - logoHeight) / 2;
+
+        ctx.save();
+        ctx.font = "20px monospace";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        for (let row = 0; row < archLogo.length; row++) {
+            for (let col = 0; col < archLogo[row].length; col++) {
+                if (archLogo[row][col] === "1") {
+                    ctx.fillStyle = "#00ff99";
+                    ctx.fillText(Math.random() > 0.5 ? "1" : "0", startX + col * 20, startY + row * 20);
+                }
+            }
+        }
+        ctx.restore();
+    }
+
+    // Redraw logo every frame for animation effect
+    setInterval(drawArchLogo, 50);
+    window.addEventListener('resize', drawArchLogo);
+    window.addEventListener('load', drawArchLogo);
+    function drawMatrix() {
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = "16px monospace";
+        ctx.fillStyle = "#00ff99";
+        for (let i = 0; i < drops.length; i++) {
+            const text = Math.random() > 0.5 ? "1" : "0";
+            ctx.fillText(text, i * 20, drops[i] * 20);
+
+            if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+        }
+        // Interactive Linux penguin (Tux) background
+        const tuxImg = new Image();
+        tuxImg.src = "https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png";
+        let tuxX = canvas.width / 2 - 64;
+        let tuxY = canvas.height / 2 - 64;
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        tuxImg.onload = function() {
+            ctx.drawImage(tuxImg, tuxX, tuxY, 128, 128);
+        };
+
+        canvas.addEventListener('mousedown', function(e) {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            if (
+            mouseX >= tuxX && mouseX <= tuxX + 128 &&
+            mouseY >= tuxY && mouseY <= tuxY + 128
+            ) {
+            dragging = true;
+            offsetX = mouseX - tuxX;
+            offsetY = mouseY - tuxY;
+            }
+        });
+
+        canvas.addEventListener('mousemove', function(e) {
+            if (dragging) {
+            const rect = canvas.getBoundingClientRect();
+            tuxX = e.clientX - rect.left - offsetX;
+            tuxY = e.clientY - rect.top - offsetY;
+            }
+        });
+
+        canvas.addEventListener('mouseup', function() {
+            dragging = false;
+        });
+
+        // Draw Tux every frame
+        ctx.drawImage(tuxImg, tuxX, tuxY, 128, 128);
+        for (let i = 0; i < drops.length; i++) {
+            if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+        }
+    }
+    for (let i = 0; i < drops.length; i++) {
+        if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+    }
+    setInterval(drawMatrix, 50);
+
+    </script>
+</body>
+</html>
